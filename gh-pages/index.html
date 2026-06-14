@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>江西将军籍贯与地市分布</title>
+  <link rel="stylesheet" href="./styles.css?v=20260614-map-list-v04" />
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <h1>江西将军籍贯与地市分布</h1>
+        <p>独立页面正式版。以江西省县级分布为主，支持悬停预览、点击锁定、右侧详情面板和地市聚合预留。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="label">县域</div><div class="value" id="statCounties">0</div></div>
+        <div class="stat"><div class="label">人物</div><div class="value" id="statPeople">0</div></div>
+        <div class="stat"><div class="label">地市</div><div class="value" id="statCities">0</div></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="筛选工具栏">
+      <label class="search" aria-label="搜索人物或县域">
+        <span style="opacity:.75">⌕</span>
+        <input id="searchInput" type="search" placeholder="搜索姓名、县域、军衔、关键词、事迹" />
+      </label>
+      <div class="mode-wrap" role="tablist" aria-label="视图模式">
+        <button class="pill" id="countyMode" aria-pressed="true" type="button">县级视图</button>
+        <button class="pill" id="cityMode" aria-pressed="false" type="button">地市聚合</button>
+      </div>
+      <button class="btn" id="resetBtn" type="button">回到全省概览</button>
+    </section>
+
+    <section class="layout">
+      <div class="board">
+        <div class="topline">
+          <div>
+            <strong>江西县域分布总览</strong><br />
+            <span>鼠标悬停看预览，点击县域锁定详情。地市聚合已预留，后续可以继续下钻。</span>
+          </div>
+          <div class="badtags">
+            <span class="badge">发光描边</span>
+            <span class="badge">县域 / 地市双层</span>
+            <span class="badge">右侧卡片联动</span>
+          </div>
+        </div>
+
+        <div class="map" id="map">
+          <div class="county-layer" id="countyLayer"></div>
+          <div class="hover" id="hover">
+            <div class="eyebrow" id="hoverEyebrow">悬停预览</div>
+            <h3 id="hoverTitle">移动到某个县域</h3>
+            <p id="hoverText">这里会展示该县对应的人物、军衔和一句主要事迹。</p>
+            <div class="tag-row" id="hoverTags"></div>
+          </div>
+        </div>
+
+        <div class="chip-row" id="cityPills"></div>
+      </div>
+
+      <aside class="panel">
+        <div>
+          <div class="eyebrow" id="panelEyebrow">全省概览</div>
+          <h2 id="panelTitle">江西红色将军分布地图</h2>
+          <p id="panelDesc">先看整体，再点县域。右侧面板会随着你选择的县域或地市同步更新人物名单、军衔、籍贯和主要事迹。</p>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><span class="value" id="metricPeople">0</span><span class="label">当前人物</span></div>
+          <div class="metric"><span class="value" id="metricCounties">0</span><span class="label">覆盖县域</span></div>
+          <div class="metric"><span class="value" id="metricCities">0</span><span class="label">关联地市</span></div>
+        </div>
+
+        <div>
+          <div class="eyebrow">地市入口</div>
+          <div class="chip-row" id="cityList"></div>
+        </div>
+
+        <div class="list" id="panelList"></div>
+
+        <div class="footer">
+          <span>数据源：江西将军地图数据表第一版</span>
+          <span>说明：吴克华保留口径备注，后续继续核验</span>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <script src="./data.js?v=20260614-map-list-v04"></script>
+  <script src="./app.js?v=20260614-map-list-v04"></script>
+</body>
+</html>
